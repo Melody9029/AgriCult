@@ -1,0 +1,42 @@
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: configure pages (enable if needed)
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: assemble static marker site
+        run: |
+          set -e
+          mkdir -p _site/johon
+          cp public/index.html _site/index.html
+          cp public/johon/index.html _site/johon/index.html
+          touch _site/.nojekyll
+          echo "built by johon $(date -u +%FT%TZ) on $GITHUB_SHA" > _site/build.txt
+          ls -R _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
