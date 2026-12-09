@@ -1,5 +1,6 @@
 {
-  "buildCommand": "mkdir -p .next && printf 'ok' > .next/index.html",
-  "outputDirectory": ".next",
-  "installCommand": "echo skip-install"
+  "framework": null,
+  "installCommand": "echo skip-install",
+  "buildCommand": "mkdir -p dist && printf 'ok' > dist/index.html",
+  "outputDirectory": "dist"
 }
