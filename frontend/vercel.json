@@ -1,7 +1,9 @@
 {
-  "buildCommand": "npm run build",
-  "devCommand": "npm run dev",
-  "installCommand": "npm install",
-  "framework": "nextjs",
-  "outputDirectory": ".next"
-} 
+  "framework": null,
+  "installCommand": "true",
+  "buildCommand": "true",
+  "outputDirectory": "public",
+  "headers": [
+    { "source": "/(.*)", "headers": [ { "key": "x-kilo", "value": "johon" } ] }
+  ]
+}
